@@ -1,0 +1,152 @@
+public class Policy
+{
+    // Fields
+    private int policyNumber;
+    private String providerName;
+    private String policyholderFirstName;
+    private String policyholderLastName;
+    private int policyholderAge;
+    private String policyholderSmokingStatus;
+    private double policyholderHeight;
+    private double policyholderWeight;
+
+    // No-arg constructor
+    public Policy()
+    {
+        policyNumber = 0;
+        providerName = "";
+        policyholderFirstName = "";
+        policyholderLastName = "";
+        policyholderAge = 0;
+        policyholderSmokingStatus = "";
+        policyholderHeight = 0.0;
+        policyholderWeight = 0.0;
+    }
+
+    // Constructor with arguments
+    public Policy(int number, String provider, String firstName, String lastName,
+                  int age, String smokingStatus, double height, double weight)
+    {
+        policyNumber = number;
+        providerName = provider;
+        policyholderFirstName = firstName;
+        policyholderLastName = lastName;
+        policyholderAge = age;
+        policyholderSmokingStatus = smokingStatus;
+        policyholderHeight = height;
+        policyholderWeight = weight;
+    }
+
+    // Setters and getters
+
+    public void setPolicyNumber(int number)
+    {
+        policyNumber = number;
+    }
+
+    public int getPolicyNumber()
+    {
+        return policyNumber;
+    }
+
+    public void setProviderName(String provider)
+    {
+        providerName = provider;
+    }
+
+    public String getProviderName()
+    {
+        return providerName;
+    }
+
+    public void setPolicyholderFirstName(String firstName)
+    {
+        policyholderFirstName = firstName;
+    }
+
+    public String getPolicyholderFirstName()
+    {
+        return policyholderFirstName;
+    }
+
+    public void setPolicyholderLastName(String lastName)
+    {
+        policyholderLastName = lastName;
+    }
+
+    public String getPolicyholderLastName()
+    {
+        return policyholderLastName;
+    }
+
+    public void setPolicyholderAge(int age)
+    {
+        policyholderAge = age;
+    }
+
+    public int getPolicyholderAge()
+    {
+        return policyholderAge;
+    }
+
+    public void setPolicyholderSmokingStatus(String status)
+    {
+        policyholderSmokingStatus = status;
+    }
+
+    public String getPolicyholderSmokingStatus()
+    {
+        return policyholderSmokingStatus;
+    }
+
+    public void setPolicyholderHeight(double height)
+    {
+        policyholderHeight = height;
+    }
+
+    public double getPolicyholderHeight()
+    {
+        return policyholderHeight;
+    }
+
+    public void setPolicyholderWeight(double weight)
+    {
+        policyholderWeight = weight;
+    }
+
+    public double getPolicyholderWeight()
+    {
+        return policyholderWeight;
+    }
+
+    // Calculate BMI
+    public double calculateBMI()
+    {
+        return (policyholderWeight * 703) /
+               (policyholderHeight * policyholderHeight);
+    }
+
+    // Calculate insurance price
+    public double calculatePolicyPrice()
+    {
+        double price = 600;
+        double bmi = calculateBMI();
+
+        if (policyholderAge > 50)
+        {
+            price = price + 75;
+        }
+
+        if (policyholderSmokingStatus.equals("smoker"))
+        {
+            price = price + 100;
+        }
+
+        if (bmi > 35)
+        {
+            price = price + ((bmi - 35) * 20);
+        }
+
+        return price;
+    }
+}
